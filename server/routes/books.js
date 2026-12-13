@@ -1,5 +1,5 @@
 const express = require("express");
-const Book = require("../models/Book");
+const Book = require("../models/book");
 const BorrowingRecord = require("../models/BorrowingRecord");
 const verifyToken = require("../middleware/auth");
 

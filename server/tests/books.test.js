@@ -5,7 +5,7 @@ const jwt = require("jsonwebtoken");
 
 jest.mock("jsonwebtoken");
 
-jest.mock("../models/Book", () => ({
+jest.mock("../models/book", () => ({
   create: jest.fn(),
   find: jest.fn(),
   findById: jest.fn(),
@@ -17,7 +17,7 @@ jest.mock("../models/BorrowingRecord", () => ({
   findOne: jest.fn(),
 }));
 
-const Book = require("../models/Book");
+const Book = require("../models/book");
 const BorrowingRecord = require("../models/BorrowingRecord");
 const booksRouter = require("../routes/books");
 
