@@ -1,6 +1,6 @@
 const express = require("express");
 const Book = require("../models/book");
-const BorrowingRecord = require("../models/BorrowingRecord");
+const BorrowingRecord = require("../models/borrowingrecord");
 const verifyToken = require("../middleware/auth");
 
 const router = express.Router();

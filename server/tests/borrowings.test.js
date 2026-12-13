@@ -10,14 +10,14 @@ jest.mock("../models/book", () => ({
   findByIdAndUpdate: jest.fn(),
 }));
 
-jest.mock("../models/BorrowingRecord", () => ({
+jest.mock("../models/borrowingrecord", () => ({
   find: jest.fn(),
   findById: jest.fn(),
   create: jest.fn(),
 }));
 
 const Book = require("../models/book");
-const BorrowingRecord = require("../models/BorrowingRecord");
+const BorrowingRecord = require("../models/borrowingrecord");
 const borrowingsRouter = require("../routes/borrowings");
 
 const app = express();
