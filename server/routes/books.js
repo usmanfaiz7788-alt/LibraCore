@@ -29,8 +29,7 @@ router.get("/", async (req, res) => {
 router.post("/", requireAdmin, async (req, res) => {
   try {
     const book = await Book.create(req.body);
-    const io = req.app.get("io");
-io.emit("booksUpdated");
+    req.app.get("io")?.emit("booksUpdated");
     res.status(201).json(book);
   } catch (error) {
     res.status(400).json({ message: error.message });
@@ -49,8 +48,7 @@ router.put("/:id", requireAdmin, async (req, res) => {
     if (!book) {
       return res.status(404).json({ message: "Book not found" });
     }
-const io = req.app.get("io");
-io.emit("booksUpdated");
+req.app.get("io")?.emit("booksUpdated");
     res.json(book);
   } catch (error) {
     res.status(400).json({ message: error.message });
