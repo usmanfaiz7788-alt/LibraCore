@@ -1,7 +1,7 @@
 
 import { useState } from "react";
 import "./Login.css";
-
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
 function Login({ onLogin }) {
   const [isRegistering, setIsRegistering] = useState(false);
   const [name, setName] = useState("");
@@ -19,7 +19,7 @@ function Login({ onLogin }) {
       const endpoint = isRegistering ? "register" : "login";
 
       const response = await fetch(
-        `http://localhost:5000/api/auth/${endpoint}`,
+        `${API_URL}/api/auth/${endpoint}`,
         {
           method: "POST",
           headers: {
